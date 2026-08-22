@@ -1,30 +1,99 @@
-# Frontend for API Key Anti-Pattern Exercise
+Security Frontend – API Key Authentication Anti-Pattern
 
-This frontend consumes the backend API and demonstrates the anti-pattern of hardcoding an API key in client-side code.
+## Project Description
 
-## Requirements
+This repository contains the frontend for the exercise on the API Key Authentication Anti-Pattern. The goal is to demonstrate why it is not secure to send a static API key directly from browser code.
 
-The backend must be running at `http://localhost:3000`.
+In this project, the frontend (HTML, CSS, JavaScript) is served through an Nginx server running inside a Docker container. Nginx acts as a reverse proxy, automatically adding the x-api-key header to all requests directed to the backend. This way, the secret key is never exposed in the frontend code.
 
-Start the API from the `security-api` directory before using this frontend:
+## Architecture
 
-```bash
-python app.py
-```
+Browser (Client)
 
-## Instructions
+   │  
 
-1. Ensure the backend is running (see Requirements above).
-2. Open `index.html` in a browser, or use Live Server (or another local development server) to serve the project folder.
+   │ (Requests /api/data from Nginx)  
+
+   ▼
+
++------------------+
+
+|    Nginx (Docker) |
+
+|
+
+1. Serves index.html|
+
+|
+
+1. Reverse Proxy   |
+
+|
+
+1. Adds header     |
+
+|    x-api-key       |
+
++------------------+
+
+   │  
+
+   │ (Forwards with API Key added)  
+
+   ▼
+
++------------------+
+
+| Backend (Flask)   |
+
+| Port 3000         |
+
++------------------+
 
 ## Project Structure
 
-| File         | Purpose                                      |
-| ------------ | -------------------------------------------- |
-| `index.html` | Page layout and UI elements                  |
-| `styles.css` | Styling for the frontend                     |
-| `app.js`     | API requests and response handling           |
+security-frontend/
 
-## Security Note
+├── html/
 
-The API key is hardcoded in `app.js` — this is an anti-pattern and should not be used in production. Any user can view the source code or network requests and extract the key. In a real application, API keys should be kept on the server and never exposed to the client.
+│   ├── index.html
+
+│   ├── styles.css
+
+│   └── app.js
+
+├── nginx.conf
+
+├── entrypoint.sh
+
+├── Dockerfile
+
+├── docker-compose.yml
+
+└── README.md  
+
+## Prerequisites
+
+- Docker and Docker Compose installed.
+- Python 3 (for the backend) or the backend running at [http://localhost:3000](http://localhost:3000).
+
+
+
+## Installation and Execution
+
+1. Ensure the backend (Flask) is running on [http://localhost:3000](http://localhost:3000). From the backend folder:
+
+**cd ../security-api**  
+**python -m venv venv**  
+**.\venv\Scripts\Activate.ps1 # On Windows**
+
+**pip install -r requirements.txt**  
+**python app.py**
+
+1. Build and start the frontend container:
+
+**docker-compose up --build**
+
+1. Open your browser and go to:
+
+[http://localhost:8080a](http://localhost:8080)

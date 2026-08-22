@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  frontend:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      - BACKEND_URL=http://host.docker.internal:3000
